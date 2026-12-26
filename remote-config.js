@@ -78,14 +78,19 @@
 
         peerjsLoaded = true;
         var script = document.createElement('script');
-        script.src = 'peerjs.min.js';
+        script.src = 'https://lexxk27inbox.github.io/lampa-remote/peerjs.min.js';
         script.onload = function () {
+            if (typeof Peer === 'undefined') {
+                peerjsLoaded = false;
+                noty('Ошибка: PeerJS загружен, но объект Peer не создан.', 'error');
+                return;
+            }
             log('PeerJS loaded');
             callback();
         };
         script.onerror = function () {
             peerjsLoaded = false;
-            noty('Не удалось загрузить PeerJS. Проверьте интернет.', 'error');
+            noty('Не удалось загрузить PeerJS.', 'error');
         };
         document.head.appendChild(script);
     }

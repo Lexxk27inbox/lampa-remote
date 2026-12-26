@@ -546,6 +546,10 @@ RTCPeerConnection.prototype.createOffer = function() {
             'background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);' +
             'border-radius:0.4em;color:inherit;font-size:1em;box-sizing:border-box;">'
         );
+        // Принудительный фокус для поля ввода URL
+setTimeout(function() {
+    input.focus();
+}, 500);
 
         var btnAdd = $('<div class="simple-button selector" style="display:inline-block;padding:0.6em 1.35em;">Добавить на ТВ</div>');
         btnAdd.on('hover:enter', function () {

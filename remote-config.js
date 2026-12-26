@@ -271,14 +271,15 @@
 
     // ─── PeerJS ────────────────────────────────────────────────────────────
 
-    function createPeerOptions() {
-        return {
-            debug: 1,
-            config: {
-                iceServers: ICE_SERVERS
-            }
-        };
-    }
+function createPeerOptions() {
+    return {
+        debug: 1,
+        config: {
+            iceServers: ICE_SERVERS,
+            sdpSemantics: 'plan-b'
+        }
+    };
+}
 
     function startHost() {
         destroyPeer();
@@ -289,7 +290,16 @@
             var peerId = PEER_PREFIX + code;
 
             currentPeer = new Peer(peerId, createPeerOptions());
-
+// Очистка SDP для совместимости с webOS
+var originalCreateOffer = RTCPeerConnection.prototype.createOffer;
+RTCPeerConnection.prototype.createOffer = function() {
+    return originalCreateOffer.apply(this, arguments).then(function(offer) {
+        if (offer && offer.sdp) {
+            offer.sdp = offer.sdp.replace(/a=extmap-allow-mixed\r\n/g, '');
+        }
+        return offer;
+    });
+};
             currentPeer.on('open', function (id) {
                 isHost = true;
                 statusText = 'Хост готов · Код: ' + code;
@@ -340,7 +350,16 @@
             var peerId = PEER_PREFIX + code;
 
             currentPeer = new Peer(undefined, createPeerOptions()); // случайный ID для клиента
-
+// Очистка SDP для совместимости с webOS
+var originalCreateOffer = RTCPeerConnection.prototype.createOffer;
+RTCPeerConnection.prototype.createOffer = function() {
+    return originalCreateOffer.apply(this, arguments).then(function(offer) {
+        if (offer && offer.sdp) {
+            offer.sdp = offer.sdp.replace(/a=extmap-allow-mixed\r\n/g, '');
+        }
+        return offer;
+    });
+};
             currentPeer.on('open', function () {
                 log('Client peer open, connecting to', peerId);
                 statusText = 'Подключаюсь к ТВ...';

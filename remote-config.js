@@ -92,6 +92,12 @@
             peerjsLoaded = false;
             noty('Не удалось загрузить PeerJS.', 'error');
         };
+            window.addEventListener('error', function (e) {
+            if (e.filename && e.filename.indexOf('peerjs.min.js') !== -1) {
+                peerjsLoaded = false;
+                noty('Ошибка PeerJS: ' + e.message + ' (строка ' + e.lineno + ')', 'error');
+            }
+        }, true);
         document.head.appendChild(script);
     }
 

@@ -540,20 +540,15 @@ RTCPeerConnection.prototype.createOffer = function() {
         var addBlock = $('<div style="margin-top:1.8em;"></div>');
         addBlock.append('<div style="font-size:1.12em;margin-bottom:0.55em;">Добавить плагин по URL</div>');
 
-        var input = $(
-            '<input type="text" class="simple-input selector" placeholder="https://.../plugin.js" ' +
-            'style="width:100%;padding:0.7em 0.85em;margin-bottom:0.75em;' +
-            'background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);' +
-            'border-radius:0.4em;color:inherit;font-size:1em;box-sizing:border-box;">'
-        );
-        // Принудительный фокус для поля ввода URL
-setTimeout(function() {
-    input.focus();
-}, 500);
-
-        var btnAdd = $('<div class="simple-button selector" style="display:inline-block;padding:0.6em 1.35em;">Добавить на ТВ</div>');
-        btnAdd.on('hover:enter', function () {
-            var url = (input.val() || '').trim();
+var btnAdd = $('<div class="simple-button selector" style="display:inline-block;padding:0.6em 1.35em;">Добавить плагин по URL</div>');
+btnAdd.on('hover:enter', function () {
+    Lampa.Input.edit({
+        value: '',
+        title: 'URL плагина',
+        free: true, // разрешает ввод любых символов
+        nosave: true, // не сохраняет введённое значение в настройках
+        onSave: function (url) {
+            url = (url || '').trim();
             if (!url) {
                 noty('Введите URL плагина', 'error');
                 return;
@@ -567,11 +562,11 @@ setTimeout(function() {
                 url: url,
                 name: url.split('/').pop() || url
             });
-            input.val('');
-        });
+        }
+    });
+});
 
-        addBlock.append(input).append(btnAdd);
-        html.append(addBlock);
+addBlock.append(btnAdd);
 
         // Кнопки действий
         var actions = $('<div style="margin-top:2.3em;display:flex;gap:0.9em;flex-wrap:wrap;"></div>');

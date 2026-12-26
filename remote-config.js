@@ -481,9 +481,9 @@
                     '<div class="simple-button selector" style="padding:0.38em 0.85em;color:#f44336;flex-shrink:0;">Удалить</div>'
                 );
                 btnRemove.on('hover:enter', function () {
-                    Lampa.Modal.open({
-                        title: 'Удалить плагин?',
-                        html: '<div style="padding:1.1em;">' + (p.name || p.url) + '</div>',
+                Lampa.Modal.open({
+                    title: 'Перезагрузить Lampa на ТВ?',
+                    html: '<div style="padding:1.1em;">Приложение на телевизоре будет перезапущено.</div>',
                         buttons: [
                             {
                                 title: 'Удалить',
@@ -548,7 +548,7 @@
         btnReload.on('hover:enter', function () {
             Lampa.Modal.open({
                 title: 'Перезагрузить Lampa на ТВ?',
-                html: '<div style="padding:1.1em;">Приложение на телевизоре будет перезапущено.</div>',
+                html: $('<div style="padding:1.1em;">Приложение на телевизоре будет перезапущено.</div>'),
                 buttons: [
                     {
                         title: 'Перезагрузить',
@@ -592,22 +592,25 @@
             this.create = function () { return this.render(); };
             this.render = function () { return html; };
             this.start = function () {
+                var nav = Lampa.Navigator || window.Navigator;
                 Lampa.Controller.add('content', {
                     toggle: function () {
                         Lampa.Controller.collectionSet(html);
                         Lampa.Controller.collectionFocus(false, html);
                     },
                     left: function () {
-                        if (Navigator.canmove('left')) Navigator.move('left');
+                        if (nav && nav.canmove && nav.canmove('left')) nav.move('left');
                         else Lampa.Controller.toggle('menu');
                     },
-                    right: function () { Navigator.move('right'); },
+                    right: function () {
+                        if (nav && nav.move) nav.move('right');
+                    },
                     up: function () {
-                        if (Navigator.canmove('up')) Navigator.move('up');
+                        if (nav && nav.canmove && nav.canmove('up')) nav.move('up');
                         else Lampa.Controller.toggle('head');
                     },
                     down: function () {
-                        if (Navigator.canmove('down')) Navigator.move('down');
+                        if (nav && nav.move) nav.move('down');
                     },
                     back: function () { Lampa.Activity.back(); }
                 });
@@ -680,7 +683,7 @@
 
                     Lampa.Modal.open({
                         title: 'Код для подключения',
-                        html:
+                        html: $(
                             '<div style="padding:1.8em 1.2em;text-align:center;">' +
                             '<div style="font-size:3.4em;font-weight:700;letter-spacing:0.18em;margin:0.3em 0;">' +
                             hostCode +
@@ -691,7 +694,8 @@
                             '<div style="opacity:0.5;margin-top:1.6em;font-size:0.9em;">' +
                             'Работает из любой сети.<br>В одной домашней Wi-Fi — особенно быстро.' +
                             '</div>' +
-                            '</div>',
+                            '</div>'
+                        ),
                         onBack: function () {
                             Lampa.Modal.close();
                         }
@@ -753,7 +757,7 @@
             onChange: function () {
                 Lampa.Modal.open({
                     title: 'Lampa Remote Config v1.1',
-                    html:
+                    html: $(
                         '<div style="padding:1.2em;line-height:1.55;">' +
                         '<p>Плагин позволяет с <b>ПК</b> удалённо управлять списком плагинов на <b>ТВ</b>.</p>' +
                         '<p style="margin-top:1em;"><b>Как пользоваться:</b></p>' +
@@ -769,7 +773,8 @@
                         '</ul>' +
                         '<p style="margin-top:1.2em;opacity:0.7;font-size:0.95em;">' +
                         'Технология: WebRTC (PeerJS) · P2P</p>' +
-                        '</div>',
+                        '</div>'
+                    ),
                     onBack: function () { Lampa.Modal.close(); }
                 });
             }

@@ -78,7 +78,7 @@
 
         peerjsLoaded = true;
         var script = document.createElement('script');
-        script.src = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
+        script.src = 'peerjs.min.js';
         script.onload = function () {
             log('PeerJS loaded');
             callback();
